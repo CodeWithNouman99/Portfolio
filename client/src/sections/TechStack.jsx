@@ -46,7 +46,7 @@ function Ring({ ring, running }) {
                 style={{ ...spin, animationDirection: 'reverse' }}
               >
                 <span
-                  className={`absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border bg-paper px-2.5 py-1 text-[11px] shadow-sm max-[359px]:px-2 max-[359px]:text-[10px] sm:px-3 sm:text-[12px] ${pill}`}
+                  className={`absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border bg-paper px-1 py-0.5 text-[9px] shadow-sm max-[359px]:px-[3px] max-[359px]:text-[8px] sm:px-3 sm:py-1 sm:text-[12px] ${pill}`}
                 >
                   {item}
                 </span>
