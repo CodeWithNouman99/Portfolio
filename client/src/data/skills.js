@@ -1,6 +1,7 @@
 // Home "My stack" section (sections/TechStack.jsx): an orbit around `core`, one ring per entry.
 // Rings run from the centre outwards. `size` is the ring's diameter as a share of the orbit's width;
-// `seconds` is one full turn. `tone` styles the pills and the legend dot: 'accent' | 'default' | 'muted'.
+// `seconds` is one full turn: keep it the same on every ring so pills never move relative to each other.
+// `tone` styles the pills and the legend dot: 'accent' | 'default' | 'muted'.
 export const techStackSection = {
   eyebrow: 'Tech I ship with',
   title: 'My stack',
@@ -12,7 +13,7 @@ export const techStackSection = {
       legend: 'Inner orbit · AI and automation',
       tone: 'accent',
       size: 0.4,
-      seconds: 40,
+      seconds: 60,
       items: ['Gemini', 'RAG', 'Vector DB', 'WhatsApp API'],
     },
     {
@@ -28,7 +29,7 @@ export const techStackSection = {
       legend: 'Outer orbit · Frontend and tools',
       tone: 'muted',
       size: 0.8,
-      seconds: 90,
+      seconds: 60,
       items: ['React', 'JavaScript', 'Tailwind CSS', 'Vite', 'Git', 'Vercel', 'Postman'],
     },
   ],
