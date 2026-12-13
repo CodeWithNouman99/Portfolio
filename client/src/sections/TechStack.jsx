@@ -18,12 +18,12 @@ const tones = {
 // One ring: the whole ring turns, and each pill turns back the same amount so its text stays upright.
 // Sizes use cqw (the orbit's width), so the orbit scales with the screen while pills keep their font size.
 // Reduced motion: both turns are switched off, leaving a still orbit.
-function Ring({ ring, index, running }) {
+function Ring({ ring, running }) {
   const { pill } = tones[ring.tone] ?? tones.default
   const spin = { animationDuration: `${ring.seconds}s`, animationPlayState: running ? 'running' : 'paused' }
   const radius = `${(ring.size / 2) * 100}cqw`
-  // Start each ring at a different angle so the pills don't line up
-  const offset = -90 + index * 30
+  // Rings start at staggered angles (skills.js) so pills on neighbouring rings never line up
+  const offset = ring.start ?? 0
 
   return (
     <>
@@ -66,8 +66,8 @@ function Orbit({ core, rings }) {
 
   return (
     <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[520px] [container-type:inline-size]">
-      {rings.map((ring, i) => (
-        <Ring key={ring.id} ring={ring} index={i} running={visible} />
+      {rings.map((ring) => (
+        <Ring key={ring.id} ring={ring} running={visible} />
       ))}
 
       <div
